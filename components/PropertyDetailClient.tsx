@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Bath,
   BedDouble,
@@ -25,6 +26,7 @@ import SafeImage from './SafeImage';
 import EnquiryForm from './EnquiryForm';
 import JaipurMap from './JaipurMap';
 import PropertyCard from './PropertyCard';
+import { LUXURY_EASE } from './MotionPrimitives';
 import { useSite } from './SiteContext';
 import {
   buildPropertyWhatsAppMessage,
@@ -41,10 +43,16 @@ export default function PropertyDetailClient({
   property: Property;
   similarProperties: Property[];
 }) {
-  const { isFavorite, toggleFavorite, isCompared, toggleCompare, brandConfig } = useSite();
+  const { isFavorite, toggleFavorite, isCompared, toggleCompare, compareIds, brandConfig } = useSite();
   const [activeImage, setActiveImage] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [actionToast, setActionToast] = useState<string | null>(null);
+
+  function flashAction(msg: string) {
+    setActionToast(msg);
+    setTimeout(() => setActionToast(null), 2400);
+  }
 
   const saved = isFavorite(property.id);
   const compared = isCompared(property.id);
@@ -113,10 +121,21 @@ export default function PropertyDetailClient({
             <span className="text-[#101B2D] font-medium">{property.title}</span>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {actionToast && (
+              <span
+                role="status"
+                className="text-xs font-medium text-[#9A7A43] mr-2 hidden sm:inline"
+              >
+                {actionToast}
+              </span>
+            )}
             <button
               type="button"
-              onClick={() => toggleFavorite(property.id)}
+              onClick={() => {
+                toggleFavorite(property.id);
+                flashAction(saved ? 'Removed from saved shortlist' : 'Saved to shortlist');
+              }}
               aria-pressed={saved}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border transition-colors rounded-[2px] ${
                 saved
@@ -130,7 +149,14 @@ export default function PropertyDetailClient({
 
             <button
               type="button"
-              onClick={() => toggleCompare(property.id)}
+              onClick={() => {
+                if (!compared && compareIds.length >= 3) {
+                  flashAction('Comparison limit reached (3 properties)');
+                  return;
+                }
+                toggleCompare(property.id);
+                flashAction(compared ? 'Removed from comparison' : 'Added to comparison');
+              }}
               aria-pressed={compared}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border transition-colors rounded-[2px] ${
                 compared
@@ -166,13 +192,24 @@ export default function PropertyDetailClient({
       {/* 1. CINEMATIC GALLERY */}
       <section className="max-w-[1360px] mx-auto px-5 sm:px-8 pt-8">
         <div className="relative aspect-[16/9] max-h-[600px] w-full overflow-hidden bg-[#101B2D] border border-[#D9D4CA]">
-          <SafeImage
-            src={images[activeImage]}
-            alt={`${property.title} view ${activeImage + 1}`}
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={images[activeImage]}
+              initial={{ opacity: 0.4, scale: 1.02 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0.4 }}
+              transition={{ duration: 0.4, ease: LUXURY_EASE }}
+              className="relative w-full h-full"
+            >
+              <SafeImage
+                src={images[activeImage]}
+                alt={`${property.title} view ${activeImage + 1}`}
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
 
           <button
             type="button"
@@ -593,63 +630,80 @@ export default function PropertyDetailClient({
       </div>
 
       {/* Full-Screen Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Full screen property image gallery"
-          className="fixed inset-0 z-50 bg-[#101B2D]/95 flex flex-col justify-between p-4 sm:p-8"
-        >
-          <div className="flex items-center justify-between text-white">
-            <div>
-              <p className="font-editorial text-xl">{property.title}</p>
-              <p className="text-xs text-white/60 tabular-nums">
-                Image {activeImage + 1} of {images.length}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setLightboxOpen(false)}
-              aria-label="Close full-screen gallery"
-              className="w-11 h-11 inline-flex items-center justify-center border border-white/25 text-white hover:border-[#C5A46D]"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="relative flex-1 my-4 max-w-6xl w-full mx-auto">
-            <SafeImage
-              src={images[activeImage]}
-              alt={`${property.title} full screen ${activeImage + 1}`}
-              sizes="100vw"
-              className="object-contain"
-            />
-          </div>
-
-          {images.length > 1 && (
-            <div className="flex items-center justify-center gap-4">
+      <AnimatePresence>
+        {lightboxOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Full screen property image gallery"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 z-50 bg-[#101B2D]/96 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-8"
+          >
+            <div className="flex items-center justify-between text-white">
+              <div>
+                <p className="font-editorial text-xl">{property.title}</p>
+                <p className="text-xs text-white/60 tabular-nums">
+                  Image {activeImage + 1} of {images.length} · Use arrow keys to navigate
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() =>
-                  setActiveImage((prev) => (prev - 1 + images.length) % images.length)
-                }
-                aria-label="Previous image"
-                className="px-4 py-2 border border-white/25 text-white text-xs hover:border-[#C5A46D]"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close full-screen gallery"
+                className="w-11 h-11 inline-flex items-center justify-center border border-white/25 text-white hover:border-[#C5A46D] transition-colors"
               >
-                Previous
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveImage((prev) => (prev + 1) % images.length)}
-                aria-label="Next image"
-                className="px-4 py-2 border border-white/25 text-white text-xs hover:border-[#C5A46D]"
-              >
-                Next
+                <X className="w-5 h-5" />
               </button>
             </div>
-          )}
-        </div>
-      )}
+
+            <div className="relative flex-1 my-4 max-w-6xl w-full mx-auto">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`lb-${images[activeImage]}`}
+                  initial={{ opacity: 0.3, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.3 }}
+                  transition={{ duration: 0.25, ease: LUXURY_EASE }}
+                  className="relative w-full h-full"
+                >
+                  <SafeImage
+                    src={images[activeImage]}
+                    alt={`${property.title} full screen ${activeImage + 1}`}
+                    sizes="100vw"
+                    className="object-contain"
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {images.length > 1 && (
+              <div className="flex items-center justify-center gap-4">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setActiveImage((prev) => (prev - 1 + images.length) % images.length)
+                  }
+                  aria-label="Previous image"
+                  className="px-4 py-2 border border-white/25 text-white text-xs hover:border-[#C5A46D] transition-colors"
+                >
+                  Previous
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveImage((prev) => (prev + 1) % images.length)}
+                  aria-label="Next image"
+                  className="px-4 py-2 border border-white/25 text-white text-xs hover:border-[#C5A46D] transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

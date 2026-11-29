@@ -61,12 +61,18 @@ export default function NewsletterSection() {
 
           <div className="lg:col-span-6">
             {status === 'success' ? (
-              <div className="flex items-center gap-3 p-4 border border-[#C5A46D]/60 bg-white/5 text-sm text-white">
-                <CheckCircle2 className="w-5 h-5 text-[#C5A46D] shrink-0" />
-                <span>{feedback}</span>
+              <div className="flex items-start gap-3 p-4 border border-[#C5A46D]/60 bg-white/5 text-sm text-white">
+                <CheckCircle2 className="w-5 h-5 text-[#C5A46D] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="font-medium">{feedback}</p>
+                  <p className="text-xs text-white/65">
+                    Demonstration preview: no external marketing emails will be sent from
+                    this session.
+                  </p>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-2">
+              <form onSubmit={handleSubmit} noValidate className="space-y-2.5">
                 <div className="flex flex-col sm:flex-row gap-3">
                   <label htmlFor="newsletter-email" className="sr-only">
                     Email address for Jaipur real estate insights
@@ -89,9 +95,14 @@ export default function NewsletterSection() {
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
-                {status === 'error' && feedback && (
+                {status === 'error' && feedback ? (
                   <p className="text-xs text-red-400" role="alert">
                     {feedback}
+                  </p>
+                ) : (
+                  <p className="text-[11px] text-white/45">
+                    Preview interaction · Connect on WhatsApp (+91 93525 21379) for live
+                    Jaipur property alerts.
                   </p>
                 )}
               </form>

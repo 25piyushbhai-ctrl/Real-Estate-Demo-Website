@@ -2,11 +2,16 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check, GitCompare, Heart, Trash2 } from 'lucide-react';
+import { ArrowRight, Check, GitCompare, Heart, MessageCircle, Trash2 } from 'lucide-react';
 import { useSite } from './SiteContext';
 import PropertyCard from './PropertyCard';
 import SafeImage from './SafeImage';
-import { formatArea, formatIndianCurrency } from '@/lib/property-utils';
+import {
+  buildShortlistWhatsAppMessage,
+  buildWhatsAppUrl,
+  formatArea,
+  formatIndianCurrency,
+} from '@/lib/property-utils';
 import type { Property } from '@/lib/types';
 
 export default function SavedCompareClient({
@@ -14,10 +19,18 @@ export default function SavedCompareClient({
 }: {
   allProperties: Property[];
 }) {
-  const { favorites, compareIds, toggleCompare, clearCompare } = useSite();
+  const { favorites, compareIds, toggleCompare, clearCompare, brandConfig } = useSite();
 
   const savedProperties = allProperties.filter((p) => favorites.includes(p.id));
   const comparedProperties = allProperties.filter((p) => compareIds.includes(p.id));
+  const maxBuiltUpArea =
+    comparedProperties.length > 1
+      ? Math.max(...comparedProperties.map((p) => p.builtUpAreaSqFt))
+      : 0;
+  const shortlistWhatsAppUrl = buildWhatsAppUrl(
+    brandConfig.whatsappDigits,
+    buildShortlistWhatsAppMessage(savedProperties)
+  );
 
   const allUniqueAmenities = Array.from(
     new Set(comparedProperties.flatMap((p) => p.amenities))
@@ -36,12 +49,25 @@ export default function SavedCompareClient({
               Saved Properties ({savedProperties.length})
             </h2>
           </div>
-          <Link
-            href="/properties"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101B2D] hover:text-[#9A7A43]"
-          >
-            Browse More Properties <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-4">
+            {savedProperties.length > 0 && (
+              <a
+                href={shortlistWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#101B2D] text-white text-xs font-semibold hover:bg-[#1e2f4a] transition-colors rounded-[2px]"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#C5A46D]" />
+                WhatsApp Shortlist to {brandConfig.representativeName}
+              </a>
+            )}
+            <Link
+              href="/properties"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101B2D] hover:text-[#9A7A43]"
+            >
+              Browse More Properties <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {savedProperties.length === 0 ? (
@@ -174,11 +200,24 @@ export default function SavedCompareClient({
                   <td className="p-4 font-medium text-[#575757] bg-[#FAF8F4]">
                     Built-Up Area
                   </td>
-                  {comparedProperties.map((p) => (
-                    <td key={p.id} className="p-4 border-l border-[#E8E3DA]">
-                      {formatArea(p.builtUpAreaSqFt)}
-                    </td>
-                  ))}
+                  {comparedProperties.map((p) => {
+                    const isLargest = maxBuiltUpArea > 0 && p.builtUpAreaSqFt === maxBuiltUpArea;
+                    return (
+                      <td
+                        key={p.id}
+                        className={`p-4 border-l border-[#E8E3DA] ${
+                          isLargest ? 'bg-[#FAF6EE] font-semibold text-[#101B2D]' : ''
+                        }`}
+                      >
+                        {formatArea(p.builtUpAreaSqFt)}
+                        {isLargest && (
+                          <span className="block text-[10px] font-medium text-[#9A7A43] mt-0.5">
+                            Largest Floor Area
+                          </span>
+                        )}
+                      </td>
+                    );
+                  })}
                 </tr>
                 <tr>
                   <td className="p-4 font-medium text-[#575757] bg-[#FAF8F4]">

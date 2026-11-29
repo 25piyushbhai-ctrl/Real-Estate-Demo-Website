@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import {
@@ -26,15 +26,33 @@ export default function PropertyCard({
   property,
   viewMode = 'grid',
 }: PropertyCardProps) {
-  const { isFavorite, toggleFavorite, isCompared, toggleCompare } = useSite();
+  const { isFavorite, toggleFavorite, isCompared, toggleCompare, compareIds } = useSite();
+  const [actionHint, setActionHint] = useState<string | null>(null);
   const saved = isFavorite(property.id);
   const compared = isCompared(property.id);
 
   const priceFormatted = formatIndianCurrency(property.price, property.purpose);
 
+  function handleCompareClick() {
+    if (!compared && compareIds.length >= 3) {
+      setActionHint('Compare limit (3) reached');
+      setTimeout(() => setActionHint(null), 2200);
+      return;
+    }
+    toggleCompare(property.id);
+    setActionHint(!compared ? 'Added to Compare' : 'Removed from Compare');
+    setTimeout(() => setActionHint(null), 1800);
+  }
+
+  function handleFavoriteClick() {
+    toggleFavorite(property.id);
+    setActionHint(!saved ? 'Saved to Shortlist' : 'Removed from Shortlist');
+    setTimeout(() => setActionHint(null), 1800);
+  }
+
   if (viewMode === 'list') {
     return (
-      <article className="group bg-white border border-[#D9D4CA] hover:border-[#C5A46D] transition-colors duration-300 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+      <article className="group relative bg-white border border-[#D9D4CA] hover:border-[#C5A46D] hover:shadow-[0_14px_34px_rgba(16,27,45,0.08)] transition-all duration-300 grid grid-cols-1 md:grid-cols-12 overflow-hidden">
         <div className="md:col-span-5 relative aspect-[4/3] md:aspect-auto md:min-h-[260px] overflow-hidden bg-[#101B2D]">
           <Link href={`/properties/${property.slug}`} className="relative block w-full h-full">
             <SafeImage
@@ -43,13 +61,13 @@ export default function PropertyCard({
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </Link>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101B2D]/60 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101B2D]/65 via-transparent to-transparent pointer-events-none" />
           <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white/95">
             <span className="tracking-wide font-medium">
               {property.purpose} · {property.status}
             </span>
             {property.isSample && (
-              <span className="text-[11px] text-[#E6CFA5]">Illustrative Sample</span>
+              <span className="text-[11px] text-[#E6CFA5]">Sample Property</span>
             )}
           </div>
         </div>
@@ -71,7 +89,7 @@ export default function PropertyCard({
                 <motion.button
                   type="button"
                   whileTap={{ scale: 0.9 }}
-                  onClick={() => toggleFavorite(property.id)}
+                  onClick={handleFavoriteClick}
                   aria-label={
                     saved
                       ? `Remove ${property.title} from favorites`
@@ -86,9 +104,10 @@ export default function PropertyCard({
                 >
                   <Heart className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
                 </motion.button>
-                <button
+                <motion.button
                   type="button"
-                  onClick={() => toggleCompare(property.id)}
+                  whileTap={{ scale: 0.9 }}
+                  onClick={handleCompareClick}
                   aria-label={
                     compared
                       ? `Remove ${property.title} from comparison`
@@ -102,9 +121,15 @@ export default function PropertyCard({
                   }`}
                 >
                   <GitCompare className="w-4 h-4" />
-                </button>
+                </motion.button>
               </div>
             </div>
+
+            {actionHint && (
+              <p className="text-[11px] font-medium text-[#9A7A43]" role="status">
+                {actionHint}
+              </p>
+            )}
 
             <p className="flex items-center gap-1.5 text-sm text-[#575757]">
               <MapPin className="w-4 h-4 text-[#C5A46D] shrink-0" />
@@ -160,7 +185,13 @@ export default function PropertyCard({
   }
 
   return (
-    <article className="group bg-white border border-[#D9D4CA] hover:border-[#C5A46D] transition-colors duration-300 flex flex-col overflow-hidden">
+    <article className="group relative bg-white border border-[#D9D4CA] hover:border-[#C5A46D] hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(16,27,45,0.09)] transition-all duration-300 flex flex-col overflow-hidden h-full">
+      {/* Subtle Top Champagne Hairline Reveal */}
+      <span
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 h-[2px] bg-[#C5A46D] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 z-10 pointer-events-none"
+      />
+
       <div className="relative aspect-[4/3] overflow-hidden bg-[#101B2D]">
         <Link href={`/properties/${property.slug}`} className="relative block w-full h-full">
           <SafeImage
@@ -169,13 +200,14 @@ export default function PropertyCard({
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
         </Link>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101B2D]/70 via-transparent to-[#101B2D]/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#101B2D]/75 via-transparent to-[#101B2D]/20 pointer-events-none" />
 
         {/* Subtle Top-Right Actions */}
-        <div className="absolute top-3 right-3 flex items-center gap-1.5">
-          <button
+        <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+          <motion.button
             type="button"
-            onClick={() => toggleCompare(property.id)}
+            whileTap={{ scale: 0.88 }}
+            onClick={handleCompareClick}
             aria-label={
               compared
                 ? `Remove ${property.title} from comparison`
@@ -185,15 +217,15 @@ export default function PropertyCard({
             className={`w-9 h-9 inline-flex items-center justify-center backdrop-blur-sm border transition-colors ${
               compared
                 ? 'bg-[#C5A46D] border-[#C5A46D] text-[#101B2D]'
-                : 'bg-[#101B2D]/70 border-white/25 text-white hover:bg-[#101B2D]'
+                : 'bg-[#101B2D]/75 border-white/25 text-white hover:bg-[#101B2D] hover:border-[#C5A46D]'
             }`}
           >
             <GitCompare className="w-4 h-4" />
-          </button>
+          </motion.button>
           <motion.button
             type="button"
             whileTap={{ scale: 0.88 }}
-            onClick={() => toggleFavorite(property.id)}
+            onClick={handleFavoriteClick}
             aria-label={
               saved
                 ? `Remove ${property.title} from favorites`
@@ -203,12 +235,22 @@ export default function PropertyCard({
             className={`w-9 h-9 inline-flex items-center justify-center backdrop-blur-sm border transition-colors ${
               saved
                 ? 'bg-[#C5A46D] border-[#C5A46D] text-[#101B2D]'
-                : 'bg-[#101B2D]/70 border-white/25 text-white hover:bg-[#101B2D]'
+                : 'bg-[#101B2D]/75 border-white/25 text-white hover:bg-[#101B2D] hover:border-[#C5A46D]'
             }`}
           >
             <Heart className={`w-4 h-4 ${saved ? 'fill-current' : ''}`} />
           </motion.button>
         </div>
+
+        {/* Transient Action Feedback */}
+        {actionHint && (
+          <div
+            role="status"
+            className="absolute top-3 left-3 px-2.5 py-1 bg-[#101B2D]/90 text-[#E6CFA5] text-[11px] font-medium border border-[#C5A46D]/40 z-10"
+          >
+            {actionHint}
+          </div>
+        )}
 
         {/* Minimal Bottom Overlay */}
         <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
@@ -216,7 +258,7 @@ export default function PropertyCard({
             {property.purpose} · {property.status}
           </span>
           {property.isSample && (
-            <span className="text-[11px] text-[#E6CFA5]">Illustrative Sample</span>
+            <span className="text-[11px] text-[#E6CFA5]">Sample Property</span>
           )}
         </div>
       </div>
@@ -270,9 +312,10 @@ export default function PropertyCard({
             </div>
             <Link
               href={`/properties/${property.slug}`}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101B2D] hover:text-[#9A7A43] transition-colors whitespace-nowrap py-1"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#101B2D] group-hover:text-[#9A7A43] transition-colors whitespace-nowrap py-1"
             >
-              View Details <ArrowRight className="w-3.5 h-3.5" />
+              View Details{' '}
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

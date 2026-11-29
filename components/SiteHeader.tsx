@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Heart, Menu, Phone, X } from 'lucide-react';
 import { useSite } from './SiteContext';
 import { buildWhatsAppUrl } from '@/lib/property-utils';
+import { LUXURY_EASE, ScrollProgressBar } from './MotionPrimitives';
 
 const NAV_LINKS = [
   { href: '/', label: 'Home' },
@@ -42,19 +43,24 @@ export default function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
           solidBar
-            ? 'bg-[#101B2D]/95 backdrop-blur-md border-b border-white/10 text-white'
-            : 'bg-gradient-to-b from-[#101B2D]/75 via-[#101B2D]/35 to-transparent text-white'
+            ? 'bg-[#101B2D]/95 backdrop-blur-md border-b border-white/10 text-white shadow-[0_8px_30px_rgba(16,27,45,0.18)]'
+            : 'bg-gradient-to-b from-[#101B2D]/80 via-[#101B2D]/35 to-transparent text-white'
         }`}
       >
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-6">
           {/* Zone 1: Brand Wordmark */}
           <Link
             href="/"
-            className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-white hover:text-[#C5A46D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D]"
+            className="flex flex-col leading-none group whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D]"
           >
-            {brandConfig.brandName}
+            <span className="font-editorial text-2xl sm:text-[26px] font-semibold tracking-tight text-white group-hover:text-[#C5A46D] transition-colors">
+              {brandConfig.brandName}
+            </span>
+            <span className="text-[9.5px] tracking-[0.22em] uppercase text-[#C5A46D]/90 mt-0.5 hidden sm:block">
+              Jaipur Real Estate
+            </span>
           </Link>
 
           {/* Zone 2: Primary Desktop Navigation */}
@@ -71,16 +77,21 @@ export default function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative py-1 text-[13.5px] font-medium tracking-[0.02em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D] ${
+                  className={`group relative py-1.5 text-[13.5px] font-medium tracking-[0.02em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C5A46D] ${
                     active ? 'text-[#C5A46D]' : 'text-white/85 hover:text-white'
                   }`}
                 >
                   {item.label}
-                  {active && (
+                  {active ? (
                     <motion.span
                       layoutId="nav-active-underline"
                       className="absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C5A46D]"
-                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 right-0 -bottom-0.5 h-[1px] bg-[#C5A46D]/70 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-250 ease-out"
                     />
                   )}
                 </Link>
@@ -95,7 +106,7 @@ export default function SiteHeader() {
               aria-label={`Saved properties (${savedTotal}) and comparison (${compareIds.length})`}
               className="relative inline-flex items-center gap-1.5 text-[13px] font-medium text-white/85 hover:text-[#C5A46D] transition-colors whitespace-nowrap shrink-0 px-2 py-2"
             >
-              <Heart className="w-4 h-4" />
+              <Heart className={`w-4 h-4 ${savedTotal > 0 ? 'text-[#C5A46D]' : ''}`} />
               <span className="tabular-nums">
                 {savedTotal > 0 ? `Saved (${savedTotal})` : 'Saved'}
               </span>
@@ -115,7 +126,7 @@ export default function SiteHeader() {
               aria-label={`Saved properties (${savedTotal})`}
               className="inline-flex items-center justify-center w-11 h-11 text-white/90 hover:text-[#C5A46D] transition-colors"
             >
-              <Heart className="w-5 h-5" />
+              <Heart className={`w-5 h-5 ${savedTotal > 0 ? 'text-[#C5A46D]' : ''}`} />
               {savedTotal > 0 && (
                 <span className="ml-1 text-xs font-semibold tabular-nums text-[#C5A46D]">
                   {savedTotal}
@@ -133,16 +144,21 @@ export default function SiteHeader() {
             </button>
           </div>
         </div>
+
+        {/* Subtle Champagne-Gold Scroll Progress Hairline */}
+        {solidBar && !mobileOpen && (
+          <ScrollProgressBar className="absolute bottom-0 left-0 right-0" />
+        )}
       </header>
 
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: LUXURY_EASE }}
             className="fixed inset-0 z-30 lg:hidden bg-[#101B2D] pt-[84px] pb-8 px-6 overflow-y-auto flex flex-col justify-between"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/10">
@@ -158,18 +174,24 @@ export default function SiteHeader() {
                 { href: '/about', label: 'About Property Junction' },
                 { href: '/faq', label: 'FAQ' },
                 { href: '/contact', label: 'Contact Us' },
-              ].map((link) => {
+              ].map((link, idx) => {
                 const active = pathname === link.href;
                 return (
-                  <Link
+                  <motion.div
                     key={link.href}
-                    href={link.href}
-                    className={`py-3.5 text-lg font-editorial tracking-wide transition-colors ${
-                      active ? 'text-[#C5A46D]' : 'text-white/90 hover:text-[#C5A46D]'
-                    }`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.25, delay: idx * 0.025, ease: LUXURY_EASE }}
                   >
-                    {link.label}
-                  </Link>
+                    <Link
+                      href={link.href}
+                      className={`block py-3.5 text-lg font-editorial tracking-wide transition-colors ${
+                        active ? 'text-[#C5A46D]' : 'text-white/90 hover:text-[#C5A46D]'
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.div>
                 );
               })}
             </nav>

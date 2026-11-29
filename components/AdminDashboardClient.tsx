@@ -352,19 +352,24 @@ export default function AdminDashboardClient() {
     return (
       <div className="min-h-[82vh] flex items-center justify-center px-5 py-16">
         <div className="max-w-md w-full bg-white border border-[#D9D4CA] p-8 sm:p-10 space-y-6">
-          <div className="space-y-2">
-            <div className="w-10 h-10 bg-[#101B2D] text-[#C5A46D] inline-flex items-center justify-center">
-              <Lock className="w-5 h-5" />
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="w-10 h-10 bg-[#101B2D] text-[#C5A46D] inline-flex items-center justify-center">
+                <Lock className="w-5 h-5" />
+              </div>
+              <span className="text-[11px] font-medium tracking-[0.12em] uppercase text-[#9A7A43]">
+                Demonstration Interface
+              </span>
             </div>
             <h1 className="font-editorial text-3xl font-semibold text-[#101B2D]">
               {authMode === 'unclaimed'
-                ? 'First-Run Admin Setup'
-                : 'Property Junction Admin'}
+                ? 'Demo Admin Portal Setup'
+                : 'Property Junction Admin Demo'}
             </h1>
             <p className="text-xs text-[#575757] leading-relaxed">
               {authMode === 'unclaimed'
-                ? 'No admin password has been configured yet. Create your private administrator password below to claim and lock this portal (or set ADMIN_PASSCODE in server environment secrets).'
-                : 'Sign in with your administrator password to manage Jaipur listings, client enquiries, editorial insights, and brand contact settings.'}
+                ? 'Choose a session passcode (min. 8 characters) to unlock the demonstration management interface. Listings, enquiries, and insights are stored locally for preview only—not a production-hardened backend.'
+                : 'Sign in with your session passcode to explore the demonstration management console for Jaipur listings, enquiries, insights, and brand settings.'}
             </p>
           </div>
 
@@ -440,27 +445,57 @@ export default function AdminDashboardClient() {
   return (
     <div className="max-w-[1360px] mx-auto px-5 sm:px-8 py-10 space-y-8">
       {/* Top Summary Bar */}
-      <div className="bg-[#101B2D] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <p className="text-xs text-[#C5A46D] tracking-[0.14em] uppercase">
-            Private Administration Console
-          </p>
-          <h1 className="font-editorial text-3xl sm:text-4xl font-semibold mt-1">
-            Property Junction Management
-          </h1>
-          <p className="text-xs text-white/65 mt-1 tabular-nums">
-            {properties.length} Listings · {enquiries.length} Enquiries ·{' '}
-            {insights.length} Insights · {subscribersCount} Newsletter Subscribers
-          </p>
+      <div className="bg-[#101B2D] text-white p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="text-xs text-[#C5A46D] tracking-[0.14em] uppercase">
+              Demonstration Administration Interface · Local Preview Session
+            </p>
+            <h1 className="font-editorial text-3xl sm:text-4xl font-semibold mt-1">
+              Property Junction Management
+            </h1>
+            <p className="text-xs text-white/65 mt-1.5 max-w-2xl leading-relaxed">
+              Interactive preview console for managing sample listings, demonstration
+              enquiries, editorial guides, and brand contact details. Requires a production
+              database and managed authentication for live commercial deployment.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setToken(null)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-xs font-semibold text-white hover:border-[#C5A46D] hover:text-[#C5A46D] transition-colors self-start md:self-auto rounded-[2px]"
+          >
+            <LogOut className="w-4 h-4" /> Sign Out
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setToken(null)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-xs font-semibold text-white hover:border-[#C5A46D] hover:text-[#C5A46D] transition-colors self-start md:self-auto rounded-[2px]"
-        >
-          <LogOut className="w-4 h-4" /> Sign Out
-        </button>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 tabular-nums">
+          <div className="bg-white/5 border border-white/10 p-4">
+            <p className="text-[11px] text-white/60 uppercase tracking-wider">Portfolio</p>
+            <p className="font-editorial text-3xl font-semibold text-white mt-1">
+              {properties.length}
+            </p>
+          </div>
+          <div className="bg-white/5 border border-white/10 p-4">
+            <p className="text-[11px] text-white/60 uppercase tracking-wider">Enquiries</p>
+            <p className="font-editorial text-3xl font-semibold text-white mt-1">
+              {enquiries.length}
+            </p>
+          </div>
+          <div className="bg-white/5 border border-white/10 p-4">
+            <p className="text-[11px] text-white/60 uppercase tracking-wider">Insights</p>
+            <p className="font-editorial text-3xl font-semibold text-white mt-1">
+              {insights.length}
+            </p>
+          </div>
+          <div className="bg-white/5 border border-white/10 p-4">
+            <p className="text-[11px] text-white/60 uppercase tracking-wider">Subscribers</p>
+            <p className="font-editorial text-3xl font-semibold text-[#C5A46D] mt-1">
+              {subscribersCount}
+            </p>
+          </div>
+        </div>
       </div>
 
       {statusMessage && (

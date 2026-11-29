@@ -43,15 +43,29 @@ export default async function TermsPage() {
             </h2>
             <p>
               Content presented on this website—including architectural imagery, schematic
-              floor plans, area figures, and properties labeled as &ldquo;Illustrative
-              Sample&rdquo;—is provided for general orientation and portfolio demonstration
-              only and does not constitute a legally binding offer for sale or lease.
+              floor plans, area figures, and properties labeled as &ldquo;Sample
+              Property&rdquo; or &ldquo;Illustrative Sample&rdquo;—is provided for general
+              orientation and portfolio demonstration only and does not constitute a
+              legally binding offer for sale or lease.
             </p>
           </section>
 
           <section className="space-y-3">
             <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
-              2. Independent Statutory &amp; JDA / RERA Verification
+              2. Demonstration Forms &amp; Preview Functionality
+            </h2>
+            <p>
+              Interactive enquiry forms, newsletter inputs, and the administrative console
+              on this web application operate in demonstration mode without external CRM
+              or automated email delivery. To initiate a real consultation or request live
+              Jaipur property availability, please contact {brand.representativeName}{' '}
+              directly via phone or WhatsApp at {brand.phoneDisplay}.
+            </p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
+              3. Independent Statutory &amp; JDA / RERA Verification
             </h2>
             <p>
               While Property Junction emphasizes JDA &amp; RERA approved projects where
@@ -64,23 +78,14 @@ export default async function TermsPage() {
 
           <section className="space-y-3">
             <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
-              3. Availability &amp; Pricing Changes
+              4. Availability, Pricing &amp; Jurisdiction
             </h2>
             <p>
               Real estate inventory, availability, and pricing in Jaipur are subject to
               change without notice. Final commercial terms are governed solely by written
               agreements executed between the respective buyer, seller, landlord, or
-              developer.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
-              4. Contact &amp; Jurisdiction
-            </h2>
-            <p>
-              These terms are governed by the laws of India with jurisdiction in Jaipur,
-              Rajasthan. For clarifications, contact {brand.representativeName} at{' '}
+              developer under the laws of India with jurisdiction in Jaipur, Rajasthan. For
+              clarifications, contact {brand.representativeName} at{' '}
               <a
                 href={`tel:${brand.phoneDisplay.replace(/\s+/g, '')}`}
                 className="text-[#101B2D] font-semibold underline underline-offset-4"

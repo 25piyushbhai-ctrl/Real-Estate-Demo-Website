@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import EnquiryForm from './EnquiryForm';
+import { LUXURY_EASE } from './MotionPrimitives';
 import type { EnquiryType } from '@/lib/types';
 
 const LEAD_TABS: { type: EnquiryType; label: string; description: string }[] = [
@@ -61,26 +63,40 @@ export default function ContactTabsClient() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveType(tab.type)}
-                className={`px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap rounded-[2px] ${
-                  active
-                    ? 'bg-[#101B2D] text-white'
-                    : 'text-[#575757] hover:text-[#101B2D]'
+                className={`relative px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap rounded-[2px] ${
+                  active ? 'text-white' : 'text-[#575757] hover:text-[#101B2D]'
                 }`}
               >
-                {tab.label}
+                {active && (
+                  <motion.span
+                    layoutId="contact-tab-pill"
+                    transition={{ duration: 0.28, ease: LUXURY_EASE }}
+                    className="absolute inset-0 bg-[#101B2D] rounded-[2px]"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <EnquiryForm
-        key={activeType}
-        defaultType={activeType}
-        heading={activeTab.label}
-        subheading={activeTab.description}
-        showExtraFields={activeType !== 'General Consultation'}
-      />
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeType}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -4 }}
+          transition={{ duration: 0.22, ease: LUXURY_EASE }}
+        >
+          <EnquiryForm
+            defaultType={activeType}
+            heading={activeTab.label}
+            subheading={activeTab.description}
+            showExtraFields={activeType !== 'General Consultation'}
+          />
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }

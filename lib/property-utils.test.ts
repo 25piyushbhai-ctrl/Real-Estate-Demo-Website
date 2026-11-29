@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  buildFilterQueryString,
   buildPropertyWhatsAppMessage,
+  buildShortlistWhatsAppMessage,
   buildWhatsAppUrl,
   filterAndSortProperties,
   formatIndianCurrency,
@@ -122,3 +124,35 @@ test('serializeJsonLd escapes script closing characters', () => {
   assert.ok(!output.includes('</script>'));
   assert.ok(output.includes('\\u003c/script>'));
 });
+
+test('buildFilterQueryString serializes active non-default filters cleanly and respects lockedPurpose', () => {
+  const qs = buildFilterQueryString({
+    purpose: 'Buy',
+    locality: 'Vaishali Nagar',
+    category: 'Residential Villas',
+    minBudget: 15000000,
+    bedrooms: 4,
+    sortBy: 'price-asc',
+  });
+  assert.ok(qs.includes('purpose=Buy'));
+  assert.ok(qs.includes('locality=Vaishali+Nagar'));
+  assert.ok(qs.includes('category=Residential+Villas'));
+  assert.ok(qs.includes('minBudget=15000000'));
+  assert.ok(qs.includes('bedrooms=4'));
+  assert.ok(qs.includes('sort=price-asc'));
+
+  const lockedQs = buildFilterQueryString({ purpose: 'Buy', locality: 'All', sortBy: 'newest' }, 'Buy');
+  assert.equal(lockedQs, '');
+});
+
+test('buildShortlistWhatsAppMessage lists saved property reference IDs and localities', () => {
+  const msg = buildShortlistWhatsAppMessage([
+    { title: 'The Sandstone Terrace Residence', referenceId: 'PJ-SAMPLE-101', locality: 'Malviya Nagar' },
+    { title: 'Dholpur Courtyard Signature Villa', referenceId: 'PJ-SAMPLE-102', locality: 'Vaishali Nagar' },
+  ]);
+  assert.ok(msg.includes('PJ-SAMPLE-101'));
+  assert.ok(msg.includes('PJ-SAMPLE-102'));
+  assert.ok(msg.includes('Malviya Nagar'));
+  assert.ok(msg.includes('Vaishali Nagar'));
+});
+

@@ -305,3 +305,63 @@ export function slugify(input: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 80);
 }
+
+export function buildFilterQueryString(
+  filters: Partial<PropertyFilterParams>,
+  lockedPurpose?: PropertyPurpose
+): string {
+  const params = new URLSearchParams();
+  if (!lockedPurpose && filters.purpose && filters.purpose !== 'All') {
+    params.set('purpose', filters.purpose);
+  }
+  if (filters.query && filters.query.trim()) {
+    params.set('q', filters.query.trim());
+  }
+  if (filters.locality && filters.locality !== 'All') {
+    params.set('locality', filters.locality);
+  }
+  if (filters.category && filters.category !== 'All') {
+    params.set('category', filters.category);
+  }
+  if (typeof filters.minBudget === 'number' && Number.isFinite(filters.minBudget) && filters.minBudget > 0) {
+    params.set('minBudget', String(filters.minBudget));
+  }
+  if (typeof filters.maxBudget === 'number' && Number.isFinite(filters.maxBudget) && filters.maxBudget > 0) {
+    params.set('maxBudget', String(filters.maxBudget));
+  }
+  if (typeof filters.bedrooms === 'number' && filters.bedrooms > 0) {
+    params.set('bedrooms', String(filters.bedrooms));
+  }
+  if (typeof filters.bathrooms === 'number' && filters.bathrooms > 0) {
+    params.set('bathrooms', String(filters.bathrooms));
+  }
+  if (typeof filters.minArea === 'number' && Number.isFinite(filters.minArea) && filters.minArea > 0) {
+    params.set('minArea', String(filters.minArea));
+  }
+  if (typeof filters.maxArea === 'number' && Number.isFinite(filters.maxArea) && filters.maxArea > 0) {
+    params.set('maxArea', String(filters.maxArea));
+  }
+  if (filters.furnishing && filters.furnishing !== 'All') {
+    params.set('furnishing', filters.furnishing);
+  }
+  if (filters.availability && filters.availability !== 'All') {
+    params.set('availability', filters.availability);
+  }
+  if (filters.sortBy && filters.sortBy !== 'newest') {
+    params.set('sort', filters.sortBy);
+  }
+  return params.toString();
+}
+
+export function buildShortlistWhatsAppMessage(
+  properties: Array<{ title: string; referenceId: string; locality: string }>
+): string {
+  if (properties.length === 0) {
+    return 'Hello Property Junction (RK Reddy), I would like to discuss property options in Jaipur.';
+  }
+  const list = properties
+    .map((p, idx) => `${idx + 1}. ${p.title} (${p.locality} · Ref ${p.referenceId})`)
+    .join('\n');
+  return `Hello Property Junction (RK Reddy), I have shortlisted the following illustrative properties on your website and would like to discuss current verified availability:\n${list}`;
+}
+

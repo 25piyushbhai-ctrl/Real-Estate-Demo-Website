@@ -2,8 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { readStore } from '@/lib/server-store';
+import SafeImage from '@/components/SafeImage';
 import PropertyListingClient from '@/components/PropertyListingClient';
-import type { PropertyCategory, PropertyPurpose } from '@/lib/types';
+import type {
+  FurnishingStatus,
+  PropertyAvailability,
+  PropertyCategory,
+  PropertyPurpose,
+} from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,12 +46,45 @@ export default async function PropertiesPage({
     typeof params.maxBudget === 'string' && params.maxBudget
       ? Number(params.maxBudget)
       : null;
+  const bedrooms =
+    typeof params.bedrooms === 'string' && params.bedrooms
+      ? Number(params.bedrooms)
+      : null;
+  const bathrooms =
+    typeof params.bathrooms === 'string' && params.bathrooms
+      ? Number(params.bathrooms)
+      : null;
+  const minArea =
+    typeof params.minArea === 'string' && params.minArea ? Number(params.minArea) : null;
+  const maxArea =
+    typeof params.maxArea === 'string' && params.maxArea ? Number(params.maxArea) : null;
+  const furnishing =
+    typeof params.furnishing === 'string'
+      ? (params.furnishing as FurnishingStatus)
+      : 'All';
+  const availability =
+    typeof params.availability === 'string'
+      ? (params.availability as PropertyAvailability)
+      : 'All';
+  const sortParam = typeof params.sort === 'string' ? params.sort : 'newest';
+  const sortBy =
+    sortParam === 'price-asc' || sortParam === 'price-desc' || sortParam === 'popular'
+      ? sortParam
+      : 'newest';
 
   return (
     <div className="bg-[#F7F5F0] min-h-screen pt-[72px]">
-      {/* Page Header */}
-      <section className="bg-[#101B2D] text-white py-14 lg:py-16 border-b border-white/10">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 space-y-4">
+      {/* Architectural Atmospheric Header */}
+      <section className="relative bg-[#101B2D] text-white py-14 lg:py-18 border-b border-white/10 overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <SafeImage
+            src="/images/jaipur-editorial-skyline.jpg"
+            alt="Jaipur residential skyline"
+            sizes="100vw"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101B2D] via-[#101B2D]/92 to-[#101B2D]/78" />
+        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 space-y-4">
           <nav aria-label="Breadcrumb" className="text-xs text-white/60 flex items-center gap-2">
             <Link href="/" className="hover:text-[#C5A46D]">
               Home
@@ -53,13 +92,16 @@ export default async function PropertiesPage({
             <span>/</span>
             <span className="text-white/90">Properties</span>
           </nav>
+          <p className="text-xs text-[#C5A46D] tracking-[0.16em] uppercase">
+            Jaipur Portfolio Discovery
+          </p>
           <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-white">
             Explore Properties in Jaipur
           </h1>
           <p className="text-sm sm:text-base text-white/75 max-w-2xl leading-relaxed">
-            Filter illustrative residential, plotted, and commercial portfolio samples by
-            locality, budget, configuration, and furnishing. Contact Property Junction for
-            live verified availability.
+            Filter illustrative residential, plotted, and commercial sample properties by
+            locality, budget, configuration, area, and furnishing. Contact{' '}
+            {store.brandConfig.representativeName} directly for live verified availability.
           </p>
         </div>
       </section>
@@ -73,6 +115,13 @@ export default async function PropertiesPage({
           category,
           minBudget,
           maxBudget,
+          bedrooms,
+          bathrooms,
+          minArea,
+          maxArea,
+          furnishing,
+          availability,
+          sortBy,
         }}
       />
     </div>

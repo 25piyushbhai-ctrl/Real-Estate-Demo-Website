@@ -51,14 +51,16 @@ export default async function PrivacyPolicyPage() {
 
           <section className="space-y-3">
             <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
-              2. How We Use Your Information
+              2. How We Use Your Information &amp; Demo Mode Notice
             </h2>
             <p>
-              Your details are used strictly by {brand.representativeName} and the
-              Property Junction advisory desk to respond to your enquiry, prepare relevant
-              property shortlists, coordinate site visits, and share periodic market
-              updates if you opt into our newsletter. We do not sell or rent client contact
-              lists to third-party telemarketers.
+              In live advisory engagements conducted by phone or WhatsApp with{' '}
+              {brand.representativeName}, your details are used strictly to prepare
+              relevant Jaipur property shortlists and coordinate site visits. We do not
+              sell or rent client contact lists to third-party telemarketers. Please note
+              that web forms on this demonstration site record submissions locally for
+              preview purposes only and do not transmit data to external email or CRM
+              providers.
             </p>
           </section>
 

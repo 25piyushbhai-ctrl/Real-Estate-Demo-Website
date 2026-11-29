@@ -209,21 +209,28 @@ export default function SiteFooter() {
         </div>
 
         {/* Bottom Legal Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
-          <p>
-            © {year} {brandConfig.brandName}, {brandConfig.businessSubtitle}. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
-              Terms &amp; Conditions
-            </Link>
-            <Link href="/admin" className="hover:text-white transition-colors">
-              Admin Portal
-            </Link>
+        <div className="pt-8 space-y-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
+            <p>
+              © {year} {brandConfig.brandName}, {brandConfig.businessSubtitle}. All rights reserved.
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                Terms &amp; Conditions
+              </Link>
+              <Link href="/admin" className="hover:text-white transition-colors">
+                Admin Demo
+              </Link>
+            </div>
           </div>
+          <p className="text-[11px] text-white/45 leading-relaxed">
+            Illustrative listings and online forms operate in demonstration mode. For real
+            Jaipur property consultations and current availability, call or WhatsApp{' '}
+            {brandConfig.representativeName} directly at {brandConfig.phoneDisplay}.
+          </p>
         </div>
       </div>
     </footer>

@@ -5,6 +5,7 @@ import { ArrowRight, Check, MessageCircle, Phone } from 'lucide-react';
 import { readStore } from '@/lib/server-store';
 import { buildWhatsAppUrl } from '@/lib/property-utils';
 import SafeImage from '@/components/SafeImage';
+import { ImageReveal, Reveal } from '@/components/MotionPrimitives';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,9 +26,19 @@ export default async function AboutPage() {
 
   return (
     <div className="bg-[#F7F5F0] min-h-screen pt-[72px]">
-      {/* Hero Header */}
-      <section className="bg-[#101B2D] text-white py-16 lg:py-20 border-b border-white/10">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 space-y-5">
+      {/* Architectural Skyline Hero Header */}
+      <section className="relative bg-[#101B2D] text-white py-16 lg:py-22 border-b border-white/10 overflow-hidden">
+        <div className="absolute inset-0 opacity-25">
+          <SafeImage
+            src="/images/jaipur-editorial-skyline.jpg"
+            alt="Panoramic golden hour view of Jaipur residential skyline and Aravalli hills"
+            priority
+            sizes="100vw"
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#101B2D] via-[#101B2D]/90 to-[#101B2D]/70" />
+
+        <div className="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 space-y-5">
           <nav aria-label="Breadcrumb" className="text-xs text-white/60 flex items-center gap-2">
             <Link href="/" className="hover:text-[#C5A46D]">
               Home
@@ -36,7 +47,7 @@ export default async function AboutPage() {
             <span className="text-white/90">About Us</span>
           </nav>
           <p className="text-xs text-[#C5A46D] tracking-[0.16em] uppercase">
-            About {brand.brandName}
+            About {brand.brandName} · Jaipur, Rajasthan
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl font-semibold text-white max-w-3xl leading-[1.08]">
             Thoughtful Real Estate Representation in the Heart of Rajasthan
@@ -52,7 +63,7 @@ export default async function AboutPage() {
       {/* Brand Introduction & Architectural Image */}
       <section className="max-w-[1360px] mx-auto px-5 sm:px-8 py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-          <div className="lg:col-span-6 space-y-6 flex flex-col justify-center">
+          <Reveal className="lg:col-span-6 space-y-6 flex flex-col justify-center">
             <p className="text-xs text-[#9A7A43] tracking-[0.14em] uppercase">
               Our Identity
             </p>
@@ -71,19 +82,28 @@ export default async function AboutPage() {
               statutory documentation honestly, and representing your long-term interests
               at every step of negotiation and closing.
             </p>
-          </div>
-          <div className="lg:col-span-6 relative min-h-[340px] lg:h-full bg-[#101B2D] border border-[#D9D4CA]">
+            <blockquote className="pt-4 border-t border-[#D9D4CA]">
+              <p className="font-editorial text-2xl italic text-[#101B2D] leading-snug">
+                &ldquo;A sound property decision never relies on urgency. It relies on
+                clear paperwork, honest corridor context, and patience.&rdquo;
+              </p>
+              <footer className="text-xs text-[#9A7A43] mt-2 tracking-wide uppercase">
+                — {brand.representativeName}, {brand.brandName}
+              </footer>
+            </blockquote>
+          </Reveal>
+          <ImageReveal className="lg:col-span-6 relative min-h-[340px] lg:h-full bg-[#101B2D] border border-[#D9D4CA] overflow-hidden">
             <SafeImage
-              src="/images/jaipur-courtyard-villa.jpg"
-              alt="Contemporary sandstone villa architecture in Jaipur"
+              src="/images/jaipur-independent-house.jpg"
+              alt="Contemporary sandstone and stucco architecture in Jaipur"
             />
-          </div>
+          </ImageReveal>
         </div>
       </section>
 
       {/* Vision, Mission, Philosophy */}
       <section className="bg-white border-y border-[#D9D4CA] py-16 lg:py-20">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-[#E8E3DA]">
+        <Reveal className="max-w-[1360px] mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x md:divide-[#E8E3DA]">
           <div className="md:pr-8 space-y-3">
             <p className="text-xs text-[#9A7A43] tracking-[0.14em] uppercase">01. Vision</p>
             <h3 className="font-editorial text-2xl font-semibold text-[#101B2D]">
@@ -121,13 +141,13 @@ export default async function AboutPage() {
               referrals across Jaipur.
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* RK Reddy Leadership Profile */}
       <section className="bg-[#101B2D] text-white py-20 lg:py-24">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-5 relative aspect-[4/3] lg:aspect-[4/5] bg-[#17263f] border border-white/15">
+          <ImageReveal className="lg:col-span-5 relative aspect-[4/3] lg:aspect-[4/5] bg-[#17263f] border border-white/15 overflow-hidden">
             <SafeImage
               src="/images/jaipur-luxury-interior.jpg"
               alt="Architectural residential interior curated by Property Junction Jaipur"
@@ -139,9 +159,9 @@ export default async function AboutPage() {
               </p>
               <p className="text-xs text-[#C5A46D] mt-1">{brand.representativeRole}</p>
             </div>
-          </div>
+          </ImageReveal>
 
-          <div className="lg:col-span-7 space-y-6">
+          <Reveal className="lg:col-span-7 space-y-6">
             <p className="text-xs text-[#C5A46D] tracking-[0.14em] uppercase">
               Leadership &amp; Direct Representation
             </p>
@@ -185,29 +205,31 @@ export default async function AboutPage() {
                 <Phone className="w-4 h-4" /> {brand.phoneDisplay}
               </a>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* CTA Strip */}
       <section className="max-w-[1360px] mx-auto px-5 sm:px-8 py-16 text-center space-y-5">
-        <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#101B2D]">
-          Ready to Begin Your Jaipur Property Search?
-        </h2>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Link
-            href="/properties"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#101B2D] text-white text-xs font-semibold hover:bg-[#1e2f4a] transition-colors rounded-[2px]"
-          >
-            Explore Properties <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-[#101B2D] text-[#101B2D] text-xs font-semibold hover:bg-[#101B2D] hover:text-white transition-colors rounded-[2px]"
-          >
-            Contact Our Team
-          </Link>
-        </div>
+        <Reveal className="space-y-5">
+          <h2 className="font-editorial text-3xl sm:text-4xl font-semibold text-[#101B2D]">
+            Ready to Begin Your Jaipur Property Search?
+          </h2>
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link
+              href="/properties"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#101B2D] text-white text-xs font-semibold hover:bg-[#1e2f4a] transition-colors rounded-[2px]"
+            >
+              Explore Properties <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-[#101B2D] text-[#101B2D] text-xs font-semibold hover:bg-[#101B2D] hover:text-white transition-colors rounded-[2px]"
+            >
+              Contact Our Team
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

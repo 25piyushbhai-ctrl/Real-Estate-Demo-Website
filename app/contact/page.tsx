@@ -6,6 +6,7 @@ import { readStore } from '@/lib/server-store';
 import { buildWhatsAppUrl, sanitizeSafeUrl } from '@/lib/property-utils';
 import ContactTabsClient from '@/components/ContactTabsClient';
 import JaipurMap from '@/components/JaipurMap';
+import { Reveal } from '@/components/MotionPrimitives';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,15 +36,16 @@ export default async function ContactPage() {
             <span>/</span>
             <span className="text-white/90">Contact Us</span>
           </nav>
-          <p className="text-xs text-[#C5A46D] tracking-[0.14em] uppercase">
+          <p className="text-xs text-[#C5A46D] tracking-[0.16em] uppercase">
             Direct Consultation Desk
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl font-semibold text-white">
             Contact Property Junction
           </h1>
           <p className="text-sm sm:text-base text-white/75 max-w-2xl leading-relaxed">
-            Connect directly with {brand.representativeName} for buying, renting, selling,
-            or commercial property advisory across Jaipur, Rajasthan.
+            Connect directly with {brand.representativeName} via phone or WhatsApp for
+            real buying, renting, selling, or commercial advisory across Jaipur, or test
+            the interactive consultation brief forms below.
           </p>
         </div>
       </section>
@@ -51,11 +53,11 @@ export default async function ContactPage() {
       <section className="max-w-[1360px] mx-auto px-5 sm:px-8 py-14 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Contact Details Column */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#101B2D] text-white p-7 sm:p-8 space-y-6">
+          <Reveal className="lg:col-span-5 space-y-6">
+            <div className="bg-[#101B2D] text-white p-7 sm:p-8 space-y-6 border border-[#101B2D]">
               <div>
                 <p className="text-xs text-[#C5A46D] tracking-[0.14em] uppercase">
-                  Verified Contact Details
+                  Direct Live Contact
                 </p>
                 <h2 className="font-editorial text-3xl font-semibold text-white mt-1">
                   {brand.brandName}
@@ -106,7 +108,7 @@ export default async function ContactPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 space-y-3">
+              <div className="pt-4 border-t border-white/10 space-y-2.5">
                 <a
                   href={whatsappUrl}
                   target="_blank"
@@ -115,6 +117,13 @@ export default async function ContactPage() {
                 >
                   <MessageCircle className="w-4 h-4" />
                   Start WhatsApp Conversation
+                </a>
+                <a
+                  href={`tel:${brand.phoneDisplay.replace(/\s+/g, '')}`}
+                  className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-5 border border-white/25 text-white text-xs font-semibold hover:border-[#C5A46D] hover:text-[#C5A46D] transition-colors tabular-nums rounded-[2px]"
+                >
+                  <Phone className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  Call {brand.phoneDisplay}
                 </a>
               </div>
 
@@ -148,21 +157,21 @@ export default async function ContactPage() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Multi-Purpose Lead Form Tabs */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.08} className="lg:col-span-7">
             <ContactTabsClient />
-          </div>
+          </Reveal>
         </div>
 
         {/* Jaipur Coverage Map */}
-        <div className="mt-14 space-y-4">
+        <Reveal className="mt-14 space-y-4">
           <h2 className="font-editorial text-3xl font-semibold text-[#101B2D]">
             Jaipur Advisory Coverage Map
           </h2>
           <JaipurMap />
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   LayoutGrid,
   List,
@@ -9,7 +10,9 @@ import {
   X,
 } from 'lucide-react';
 import PropertyCard from './PropertyCard';
+import { LUXURY_EASE } from './MotionPrimitives';
 import {
+  buildFilterQueryString,
   filterAndSortProperties,
   getSearchSuggestions,
 } from '@/lib/property-utils';
@@ -131,6 +134,8 @@ export default function PropertyListingClient({
     [scopedProperties, query]
   );
 
+  const hasMountedRef = useRef(false);
+
   const filtered = useMemo(() => {
     return filterAndSortProperties(scopedProperties, {
       purpose: lockedPurpose ?? purpose,
@@ -149,6 +154,99 @@ export default function PropertyListingClient({
     });
   }, [
     scopedProperties,
+    lockedPurpose,
+    purpose,
+    query,
+    locality,
+    category,
+    minBudget,
+    maxBudget,
+    bedrooms,
+    bathrooms,
+    minArea,
+    maxArea,
+    furnishing,
+    availability,
+    sortBy,
+  ]);
+
+  // Synchronize active filters into the URL query string for bookmarking/sharing
+  const serializedQuery = useMemo(
+    () =>
+      buildFilterQueryString(
+        {
+          purpose: lockedPurpose ?? purpose,
+          query,
+          locality,
+          category,
+          minBudget: minBudget ? Number(minBudget) : null,
+          maxBudget: maxBudget ? Number(maxBudget) : null,
+          bedrooms: bedrooms || null,
+          bathrooms: bathrooms || null,
+          minArea: minArea ? Number(minArea) : null,
+          maxArea: maxArea ? Number(maxArea) : null,
+          furnishing,
+          availability,
+          sortBy,
+        },
+        lockedPurpose
+      ),
+    [
+      lockedPurpose,
+      purpose,
+      query,
+      locality,
+      category,
+      minBudget,
+      maxBudget,
+      bedrooms,
+      bathrooms,
+      minArea,
+      maxArea,
+      furnishing,
+      availability,
+      sortBy,
+    ]
+  );
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const basePath = window.location.pathname;
+    const nextUrl = serializedQuery ? `${basePath}?${serializedQuery}` : basePath;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [serializedQuery]);
+
+  // Sync active filters into browser URL without triggering full navigation reloads
+  useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const qs = buildFilterQueryString(
+      {
+        purpose: lockedPurpose ?? purpose,
+        query,
+        locality,
+        category,
+        minBudget: minBudget ? Number(minBudget) : null,
+        maxBudget: maxBudget ? Number(maxBudget) : null,
+        bedrooms: bedrooms || null,
+        bathrooms: bathrooms || null,
+        minArea: minArea ? Number(minArea) : null,
+        maxArea: maxArea ? Number(maxArea) : null,
+        furnishing,
+        availability,
+        sortBy,
+      },
+      lockedPurpose
+    );
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [
     lockedPurpose,
     purpose,
     query,
@@ -561,6 +659,27 @@ export default function PropertyListingClient({
 
         {/* Results Column */}
         <div className="lg:col-span-9 space-y-6">
+          {/* Quick Corridor Filter Strip */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+            {localityOptions.map((loc) => {
+              const active = locality === loc;
+              return (
+                <button
+                  key={loc}
+                  type="button"
+                  onClick={() => setLocality(loc)}
+                  className={`px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 border transition-colors rounded-[2px] ${
+                    active
+                      ? 'bg-[#101B2D] text-white border-[#101B2D]'
+                      : 'bg-white text-[#575757] border-[#D9D4CA] hover:border-[#101B2D] hover:text-[#101B2D]'
+                  }`}
+                >
+                  {loc === 'All' ? 'All Jaipur' : loc}
+                </button>
+              );
+            })}
+          </div>
+
           {/* Toolbar */}
           <div className="bg-white border border-[#D9D4CA] px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <p className="text-sm text-[#17191D] tabular-nums">
@@ -697,46 +816,58 @@ export default function PropertyListingClient({
       </div>
 
       {/* Mobile Filter Drawer */}
-      {mobileDrawerOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Filter properties"
-          className="fixed inset-0 z-50 lg:hidden flex"
-        >
-          <div
-            className="fixed inset-0 bg-[#101B2D]/70"
-            onClick={() => setMobileDrawerOpen(false)}
-          />
-          <div className="relative ml-auto w-full max-w-sm bg-white h-full overflow-y-auto p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E8E3DA]">
-                <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
-                  Filter Properties
-                </h2>
+      <AnimatePresence>
+        {mobileDrawerOpen && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter properties"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-50 lg:hidden flex"
+          >
+            <div
+              className="fixed inset-0 bg-[#101B2D]/70 backdrop-blur-[2px]"
+              onClick={() => setMobileDrawerOpen(false)}
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.3, ease: LUXURY_EASE }}
+              className="relative ml-auto w-full max-w-sm bg-white h-full overflow-y-auto p-6 flex flex-col justify-between shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E8E3DA]">
+                  <h2 className="font-editorial text-2xl font-semibold text-[#101B2D]">
+                    Filter Properties
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setMobileDrawerOpen(false)}
+                    aria-label="Close filters"
+                    className="p-2 text-[#17191D]"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                {FilterFields}
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#E8E3DA]">
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  aria-label="Close filters"
-                  className="p-2 text-[#17191D]"
+                  className="w-full py-3 bg-[#101B2D] text-white text-sm font-semibold rounded-[2px]"
                 >
-                  <X className="w-5 h-5" />
+                  View {filtered.length} Results
                 </button>
               </div>
-              {FilterFields}
-            </div>
-            <div className="pt-6 mt-6 border-t border-[#E8E3DA]">
-              <button
-                type="button"
-                onClick={() => setMobileDrawerOpen(false)}
-                className="w-full py-3 bg-[#101B2D] text-white text-sm font-semibold rounded-[2px]"
-              >
-                View {filtered.length} Results
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

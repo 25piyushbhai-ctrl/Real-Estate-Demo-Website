@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CheckCircle2, MessageCircle } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { useSite } from './SiteContext';
 import { buildWhatsAppUrl, validateEnquiryInput } from '@/lib/property-utils';
 import type { EnquiryType } from '@/lib/types';
@@ -120,42 +120,53 @@ export default function EnquiryForm({
       <div
         className={`p-6 border ${
           dark
-            ? 'bg-white/5 border-[#C5A46D]/50 text-white'
+            ? 'bg-white/5 border-[#C5A46D]/60 text-white'
             : 'bg-[#F7F5F0] border-[#C5A46D] text-[#101B2D]'
         }`}
       >
         <div className="flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 text-[#C5A46D] shrink-0 mt-0.5" />
-          <div className="space-y-2">
+          <div className="space-y-2.5">
             <h4 className="font-editorial text-xl font-semibold">
-              Enquiry Received
+              Demo Enquiry Recorded
             </h4>
             <p className={`text-sm leading-relaxed ${dark ? 'text-white/80' : 'text-[#444]'}`}>
-              Thank you. Your {defaultType.toLowerCase()} request has been recorded for{' '}
-              {brandConfig.representativeName} at Property Junction. We will connect with you
-              shortly.
+              Your {defaultType.toLowerCase()} submission was logged inside this website’s
+              demonstration session (not emailed externally). To reach{' '}
+              {brandConfig.representativeName} directly for a real Jaipur consultation,
+              continue via WhatsApp or phone below.
             </p>
-            <div className="pt-2 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => setSubmittedId(null)}
-                className="text-xs font-semibold underline underline-offset-4 hover:text-[#C5A46D]"
-              >
-                Submit another enquiry
-              </button>
+            <div className="pt-2 flex flex-wrap items-center gap-3">
               <a
                 href={buildWhatsAppUrl(
                   brandConfig.whatsappDigits,
-                  `Hello ${brandConfig.representativeName}, I just submitted an enquiry on the Property Junction website (${defaultType}${
-                    propertyRefId ? ` · Ref ${propertyRefId}` : ''
-                  }).`
+                  `Hello ${brandConfig.representativeName}, I would like to connect regarding ${defaultType}${
+                    propertyRefId ? ` (Ref ${propertyRefId})` : ''
+                  } in Jaipur.`
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C5A46D] hover:underline"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#C5A46D] text-[#101B2D] text-xs font-semibold hover:bg-[#d4b681] transition-colors rounded-[2px]"
               >
-                <MessageCircle className="w-3.5 h-3.5" /> Continue on WhatsApp
+                <MessageCircle className="w-3.5 h-3.5" /> Send via WhatsApp
               </a>
+              <a
+                href={`tel:${brandConfig.phoneDisplay.replace(/\s+/g, '')}`}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 border text-xs font-semibold transition-colors tabular-nums rounded-[2px] ${
+                  dark
+                    ? 'border-white/30 text-white hover:border-[#C5A46D]'
+                    : 'border-[#101B2D] text-[#101B2D] hover:bg-[#101B2D] hover:text-white'
+                }`}
+              >
+                <Phone className="w-3.5 h-3.5" /> {brandConfig.phoneDisplay}
+              </a>
+              <button
+                type="button"
+                onClick={() => setSubmittedId(null)}
+                className="text-xs font-medium underline underline-offset-4 hover:text-[#C5A46D]"
+              >
+                Reset form
+              </button>
             </div>
           </div>
         </div>
@@ -315,8 +326,14 @@ export default function EnquiryForm({
         disabled={submitting}
         className="w-full py-3 px-5 bg-[#C5A46D] text-[#101B2D] font-semibold text-sm tracking-wide hover:bg-[#d4b681] disabled:opacity-60 transition-colors rounded-[2px]"
       >
-        {submitting ? 'Sending Request...' : 'Request Private Consultation'}
+        {submitting ? 'Recording Request...' : 'Request Private Consultation'}
       </button>
+
+      <p className={`text-[11px] leading-relaxed ${dark ? 'text-white/55' : 'text-[#777]'}`}>
+        Demonstration form: entries are recorded locally for preview purposes. For immediate
+        live consultations with {brandConfig.representativeName}, call or WhatsApp{' '}
+        <span className="tabular-nums font-medium">{brandConfig.phoneDisplay}</span>.
+      </p>
     </form>
   );
 }

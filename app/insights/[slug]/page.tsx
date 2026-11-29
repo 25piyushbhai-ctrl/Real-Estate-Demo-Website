@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { readStore } from '@/lib/server-store';
 import { serializeJsonLd } from '@/lib/property-utils';
 import SafeImage from '@/components/SafeImage';
+import { ImageReveal, Reveal } from '@/components/MotionPrimitives';
 
 export const dynamic = 'force-dynamic';
 
@@ -97,11 +98,11 @@ export default async function InsightArticlePage({
           <p className="text-xs text-[#858585] pt-1">Written by {article.author}</p>
         </div>
 
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#101B2D] border border-[#D9D4CA]">
+        <ImageReveal className="relative aspect-[16/9] w-full overflow-hidden bg-[#101B2D] border border-[#D9D4CA]">
           <SafeImage src={article.coverImage} alt={article.title} priority sizes="100vw" />
-        </div>
+        </ImageReveal>
 
-        <div className="bg-white border border-[#D9D4CA] p-7 sm:p-10 space-y-8">
+        <Reveal className="bg-white border border-[#D9D4CA] p-7 sm:p-10 space-y-8">
           {article.sections.map((sec) => (
             <section key={sec.heading} className="space-y-4">
               <h2 className="font-editorial text-2xl sm:text-3xl font-semibold text-[#101B2D]">
@@ -131,7 +132,7 @@ export default async function InsightArticlePage({
               Book Consultation <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
-        </div>
+        </Reveal>
 
         {/* Related Articles */}
         {related.length > 0 && (

@@ -31,6 +31,12 @@ export const AVAILABLE_IMAGES = [
   { label: 'Flagship Grade-A Commercial Tower', path: '/images/jaipur-commercial-tower.jpg' },
   { label: 'Double-Height Architectural Interior', path: '/images/jaipur-luxury-interior.jpg' },
   { label: 'Master-Planned Gated Enclave', path: '/images/jaipur-residential-enclave.jpg' },
+  { label: 'Independent Duplex Residence', path: '/images/jaipur-independent-house.jpg' },
+  { label: 'Gated Township Plot Avenue', path: '/images/jaipur-luxury-plot-avenue.jpg' },
+  { label: 'High-Street Flagship Showroom', path: '/images/jaipur-retail-showroom.jpg' },
+  { label: 'Executive Corporate Office Suite', path: '/images/jaipur-executive-office-interior.jpg' },
+  { label: 'Luxury Master Suite Interior', path: '/images/jaipur-master-suite-interior.jpg' },
+  { label: 'Jaipur Aravalli Golden Skyline', path: '/images/jaipur-editorial-skyline.jpg' },
 ];
 
 export const JAIPUR_LOCALITIES: LocalityGuide[] = [
@@ -49,7 +55,7 @@ export const JAIPUR_LOCALITIES: LocalityGuide[] = [
     slug: 'mansarovar',
     name: 'Mansarovar',
     corridor: 'South-West Jaipur',
-    image: '/images/jaipur-residential-enclave.jpg',
+    image: '/images/jaipur-independent-house.jpg',
     summary:
       'One of Jaipur’s largest planned residential corridors with metro connectivity, educational institutions, and steady end-user demand.',
     character: 'Planned Residential & Metro Connectivity',
@@ -71,7 +77,7 @@ export const JAIPUR_LOCALITIES: LocalityGuide[] = [
     slug: 'jagatpura',
     name: 'Jagatpura',
     corridor: 'South-East Jaipur',
-    image: '/images/hero-jaipur-villa.jpg',
+    image: '/images/jaipur-residential-enclave.jpg',
     summary:
       'Rapidly developing residential and institutional corridor offering contemporary high-rise developments and plotted communities.',
     character: 'Growth Corridor & Modern High-Rises',
@@ -82,7 +88,7 @@ export const JAIPUR_LOCALITIES: LocalityGuide[] = [
     slug: 'ajmer-road',
     name: 'Ajmer Road',
     corridor: 'West Highway Corridor',
-    image: '/images/jaipur-luxury-interior.jpg',
+    image: '/images/jaipur-luxury-plot-avenue.jpg',
     summary:
       'Expanding highway belt popular for JDA-planned townships, independent villas, and long-term residential plot investments.',
     character: 'Townships & Plotted Communities',
@@ -129,8 +135,9 @@ export const SEED_PROPERTIES: Property[] = [
     createdAt: '2026-11-20T10:00:00.000Z',
     images: [
       '/images/luxury-apartment-jaipur.jpg',
+      '/images/jaipur-master-suite-interior.jpg',
       '/images/jaipur-luxury-interior.jpg',
-      '/images/hero-jaipur-villa.jpg',
+      '/images/jaipur-editorial-skyline.jpg',
     ],
     summary:
       'Illustrative 4 BHK sky residence featuring full-height glazing, travertine flooring, and wraparound private terrace views.',
@@ -197,6 +204,7 @@ export const SEED_PROPERTIES: Property[] = [
     images: [
       '/images/jaipur-courtyard-villa.jpg',
       '/images/hero-jaipur-villa.jpg',
+      '/images/jaipur-master-suite-interior.jpg',
       '/images/jaipur-luxury-interior.jpg',
     ],
     summary:
@@ -262,7 +270,8 @@ export const SEED_PROPERTIES: Property[] = [
     createdAt: '2026-11-15T10:00:00.000Z',
     images: [
       '/images/jaipur-commercial-tower.jpg',
-      '/images/jaipur-luxury-interior.jpg',
+      '/images/jaipur-executive-office-interior.jpg',
+      '/images/jaipur-editorial-skyline.jpg',
     ],
     summary:
       'Illustrative Grade-A commercial office floor plate along Tonk Road with low-iron glass facade and corporate plaza entrance.',
@@ -314,8 +323,9 @@ export const SEED_PROPERTIES: Property[] = [
     popularityScore: 89,
     createdAt: '2026-11-12T10:00:00.000Z',
     images: [
+      '/images/jaipur-luxury-plot-avenue.jpg',
       '/images/jaipur-residential-enclave.jpg',
-      '/images/jaipur-courtyard-villa.jpg',
+      '/images/jaipur-editorial-skyline.jpg',
     ],
     summary:
       'Illustrative 300 sq. yd. corner residential plot inside a landscaped gated township along the expanding Ajmer Road corridor.',
@@ -366,8 +376,9 @@ export const SEED_PROPERTIES: Property[] = [
     popularityScore: 86,
     createdAt: '2026-11-10T10:00:00.000Z',
     images: [
-      '/images/hero-jaipur-villa.jpg',
+      '/images/jaipur-independent-house.jpg',
       '/images/jaipur-luxury-interior.jpg',
+      '/images/jaipur-master-suite-interior.jpg',
     ],
     summary:
       'Illustrative duplex independent home in Mansarovar Extension featuring sunlit courtyard, modular kitchen, and rooftop lounge.',
@@ -418,8 +429,9 @@ export const SEED_PROPERTIES: Property[] = [
     popularityScore: 84,
     createdAt: '2026-11-08T10:00:00.000Z',
     images: [
-      '/images/jaipur-luxury-interior.jpg',
+      '/images/jaipur-master-suite-interior.jpg',
       '/images/luxury-apartment-jaipur.jpg',
+      '/images/jaipur-luxury-interior.jpg',
     ],
     summary:
       'Illustrative turnkey furnished 3 BHK apartment in Jagatpura tailored for relocating executives and families.',
@@ -470,8 +482,9 @@ export const SEED_PROPERTIES: Property[] = [
     popularityScore: 88,
     createdAt: '2026-11-05T10:00:00.000Z',
     images: [
+      '/images/jaipur-retail-showroom.jpg',
       '/images/jaipur-commercial-tower.jpg',
-      '/images/jaipur-courtyard-villa.jpg',
+      '/images/jaipur-executive-office-interior.jpg',
     ],
     summary:
       'Illustrative ground-level flagship retail and showroom space on a prominent Vaishali Nagar avenue with wide glass frontage.',
@@ -520,9 +533,10 @@ export const SEED_PROPERTIES: Property[] = [
     popularityScore: 82,
     createdAt: '2026-11-02T10:00:00.000Z',
     images: [
+      '/images/jaipur-luxury-interior.jpg',
       '/images/hero-jaipur-villa.jpg',
       '/images/jaipur-courtyard-villa.jpg',
-      '/images/luxury-apartment-jaipur.jpg',
+      '/images/jaipur-master-suite-interior.jpg',
     ],
     summary:
       'Illustrative park-facing 4 BHK executive residence available for long-term corporate or diplomatic lease in Malviya Nagar.',
@@ -561,7 +575,7 @@ export const SEED_PROJECTS: ProjectItem[] = [
     approvalNote:
       'Documentation review protocol: JDA Patta & Rajasthan RERA registration verified per actual shortlisted project before booking.',
     isSample: true,
-    image: '/images/jaipur-residential-enclave.jpg',
+    image: '/images/jaipur-luxury-plot-avenue.jpg',
     summary:
       'An illustrative representation of master-planned low-density residential enclaves featuring tree-lined boulevards, underground utilities, and Aravalli horizon views.',
     highlights: [
@@ -645,7 +659,7 @@ export const SEED_INSIGHTS: InsightArticle[] = [
     publishedAt: '2026-11-12',
     readTimeMinutes: 6,
     author: 'RK Reddy · Property Junction',
-    coverImage: '/images/jaipur-residential-enclave.jpg',
+    coverImage: '/images/jaipur-editorial-skyline.jpg',
     excerpt:
       'A practical, step-by-step framework for checking Jaipur Development Authority (JDA) patta validity, Rajasthan RERA registration, and clear title chains before making a booking.',
     sections: [
@@ -679,7 +693,7 @@ export const SEED_INSIGHTS: InsightArticle[] = [
     publishedAt: '2026-11-04',
     readTimeMinutes: 5,
     author: 'RK Reddy · Property Junction',
-    coverImage: '/images/jaipur-courtyard-villa.jpg',
+    coverImage: '/images/jaipur-residential-enclave.jpg',
     excerpt:
       'Understanding neighbourhood character, connectivity, civic infrastructure, and end-user suitability across three of Jaipur’s most sought-after residential areas.',
     sections: [
@@ -711,7 +725,7 @@ export const SEED_INSIGHTS: InsightArticle[] = [
     publishedAt: '2026-10-24',
     readTimeMinutes: 5,
     author: 'RK Reddy · Property Junction',
-    coverImage: '/images/jaipur-commercial-tower.jpg',
+    coverImage: '/images/jaipur-executive-office-interior.jpg',
     excerpt:
       'Key fundamentals for assessing Grade-A offices and high-street retail spaces in Jaipur—from frontage geometry and parking ratios to tenant demand and lease terms.',
     sections: [
@@ -737,7 +751,7 @@ export const SEED_INSIGHTS: InsightArticle[] = [
     publishedAt: '2026-10-14',
     readTimeMinutes: 7,
     author: 'RK Reddy · Property Junction',
-    coverImage: '/images/luxury-apartment-jaipur.jpg',
+    coverImage: '/images/jaipur-master-suite-interior.jpg',
     excerpt:
       'A structured roadmap covering requirement definition, curated shortlisting, physical site inspection, cost-sheet transparency, and registration readiness.',
     sections: [
