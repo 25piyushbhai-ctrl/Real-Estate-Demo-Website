@@ -1,0 +1,6 @@
+{
+  "name": "Property Junction — Jaipur Real Estate",
+  "description": "Luxury residential, commercial, and land advisory in Jaipur, Rajasthan led by RK Reddy. Explore curated residences, projects, localities, and private consultations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
